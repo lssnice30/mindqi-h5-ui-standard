@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>MINDQI · H5 高级界面规范 v1.0</title>
+<style>
+/* ============================================================
+   MINDQI · H5 高级界面规范 v1.0
+   —— 本页自身就是规范的样板：白面 · 石墨墨黑 · 单一品牌蓝 · 无衬线 + mono 小标
+   Token 来源：MINDQI 海外站 home.css V24 / V25（PASS 227/227）
+   ============================================================ */
+:root{
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono","Roboto Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ink:#17181c; --ink2:#1d1d1f; --body:#4b4d55; --mute:#6b7078;
+  --line:#e6e7ec; --line2:#c9cdd6; --d2:#d2d2d7;
+  --wash:#f5f5f7; --mist:#edf1f7; --paper:#ffffff;
+  --brand:#2563c9; --brand2:#2f6fdb; --glow:#4487fa; --cyan:#3888b0; --slate:#6b7280;
+  --navy1:#10233f; --navy2:#152d52; --navy3:#1b3a68;
+  --wrap:1120px; --pad:32px; --r:16px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:112px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 14px/1.7 var(--sans);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,h5,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:rgba(37,99,201,.16)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.mono{font-family:var(--mono)}
+.idx{font:500 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+
+/* ---------- 顶栏 ---------- */
+.top{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:saturate(1.5) blur(20px);backdrop-filter:saturate(1.5) blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-height:64px;padding-top:8px;padding-bottom:8px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;text-decoration:none}
+.brand svg{width:26px;height:26px;display:block;flex:none}
+.brand b{font:600 17px/1 var(--sans);letter-spacing:.2em}
+.brand span{font:500 9px/1.3 var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase;padding-left:10px;border-left:1px solid var(--line2)}
+.spec-nav{display:flex;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.spec-nav::-webkit-scrollbar{display:none}
+.spec-nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;
+  font:500 12.5px/1 var(--sans);color:var(--body);text-decoration:none;white-space:nowrap;
+  transition:background .18s var(--ease),color .18s var(--ease);
+}
+.spec-nav a:hover{background:var(--wash);color:var(--ink)}
+.spec-nav a.on{background:var(--ink2);color:#fff}
+@media (max-width:900px){
+  .top .wrap{gap:0}
+  .spec-nav{order:3;width:100%;padding-top:4px;margin:0 -6px;border-top:1px solid var(--line)}
+  .spec-nav a{border:1px solid var(--line);margin-right:6px}
+  .spec-nav a.on{border-color:var(--ink2)}
+}
+
+/* ---------- 首屏 ---------- */
+.hero{padding:56px 0 8px}
+.hero .crumb{font:500 10px/1.5 var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin-bottom:26px}
+.hero h1{
+  font:600 clamp(38px,5.4vw,64px)/1.04 var(--sans);letter-spacing:-.04em;color:var(--ink);
+  margin:14px 0 0;max-width:13em;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .lead{margin-top:22px;font-size:15px;line-height:1.75;color:var(--body);max-width:40em}
+.hero .meta{
+  display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
+  font:500 10px/1.6 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase;
+}
+.hero .meta b{font-weight:500;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.stat{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 20px 17px}
+.stat b{display:block;font:600 30px/1.05 var(--sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat b small{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--brand);margin-left:2px}
+.stat span{display:block;margin-top:9px;font:500 9px/1.5 var(--mono);letter-spacing:.13em;color:var(--mute);text-transform:uppercase}
+
+/* ---------- 区块框架 ---------- */
+.sec{padding:0 0 8px}
+.sec-head{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;margin-bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sec-head h2{font:600 clamp(26px,2.5vw,34px)/1.1 var(--sans);letter-spacing:-.03em;margin-top:10px;color:var(--ink)}
+.sec-head p{font-size:13px;line-height:1.65;color:var(--body);max-width:34em}
+.sub{font:500 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin:34px 0 12px}
+
+/* ---------- 通用卡片 / 按钮 ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-h h3,.card-h h4{font:600 17px/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.card-h span{font:500 9.5px/1.4 var(--mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;
+  border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;
+  font:600 13px/1 var(--sans);letter-spacing:0;white-space:nowrap;
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease);
+}
+.btn--ink{background:var(--ink2);color:#fff}
+.btn--ink:hover{background:#2e3036}
+.btn--ghost{background:#fff;border-color:var(--d2);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--line2);background:var(--wash)}
+.btn--sm{min-height:44px;padding:0 18px;font-size:12.5px}
+.btn[disabled]{opacity:.42;cursor:not-allowed}
+.link{color:var(--brand);font-weight:600;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .18s}
+.link:hover{border-bottom-color:var(--brand)}
+.code{font:500 11.5px/1.6 var(--mono);color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+
+/* ---------- 动效 ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* ---------- 01 色彩 ---------- */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.sw{
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;cursor:pointer;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease);
+}
+.sw:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 22px 44px -36px rgba(15,23,42,.4)}
+.sw i.sw-fill{display:block;height:76px;border-bottom:1px solid var(--line);padding:0;border-radius:0}
+.sw i.sw-fill.bordered{box-shadow:inset 0 0 0 1px rgba(23,24,28,.06)}
+.sw .txt{padding:13px 15px 14px}
+.sw .tok{display:block;font:500 9.5px/1.4 var(--mono);letter-spacing:.13em;color:var(--mute);text-transform:uppercase}
+.sw .hex{display:block;font:500 13px/1.5 var(--mono);color:var(--ink);margin-top:2px}
+.sw .use{display:block;font-size:11.5px;line-height:1.55;color:var(--body);margin-top:5px}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin-top:16px}
+.rules li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--body)}
+.rules li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.rules li b{color:var(--ink);font-weight:600}
+.swatch-strip{display:flex;height:40px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:18px}
+.swatch-strip i{flex:1;display:block}
+
+/* ---------- 02 字阶 ---------- */
+.type-list{display:flex;flex-direction:column}
+.type-row{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.type-row:first-child{padding-top:4px}
+.type-row:last-child{border-bottom:0;padding-bottom:4px}
+.type-meta .t-name{font:600 12.5px/1.3 var(--sans);color:var(--ink)}
+.type-meta .t-spec{display:block;margin-top:5px;font:500 9.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.t-display{font:600 clamp(30px,4.2vw,50px)/1.05 var(--sans);letter-spacing:-.04em;color:var(--ink)}
+.t-h2{font:600 clamp(24px,2.4vw,32px)/1.1 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.t-h3{font:600 21px/1.18 var(--sans);letter-spacing:-.025em;color:var(--ink)}
+.t-lead{font:500 17px/1.55 var(--sans);letter-spacing:-.015em;color:var(--ink)}
+.t-body{font:400 13.5px/1.72 var(--sans);color:var(--body)}
+.t-cap{font:400 12px/1.65 var(--sans);color:var(--mute)}
+.t-eye{font:500 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.t-num{font:600 34px/1 var(--sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.t-num em{font-style:normal;color:var(--brand)}
+
+/* ---------- 03 栅格与间距 ---------- */
+.ruler{border:1px dashed var(--line2);border-radius:14px;padding:10px;background:#fff}
+.ruler-in{border:1px dashed rgba(37,99,201,.45);border-radius:10px;padding:18px 0;background:rgba(37,99,201,.04);position:relative}
+.ruler-core{background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:22px 16px;text-align:center}
+.ruler-core b{display:block;font:600 15px/1.3 var(--sans);color:var(--ink)}
+.ruler-core span{font:500 9.5px/1.6 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.ruler-lbl{display:flex;justify-content:space-between;margin-top:8px;font:500 9.5px/1.5 var(--mono);letter-spacing:.08em;color:var(--mute)}
+.scale{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:6px}
+.scale div{flex:0 0 auto;text-align:center}
+.scale i{display:block;width:34px;background:var(--brand);opacity:.9;border-radius:4px 4px 2px 2px;margin:0 auto 6px}
+.scale span{font:500 9.5px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+table.tbl{width:100%;border-collapse:collapse;min-width:560px;font-size:12.5px}
+.tbl th{font:500 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.tbl td .code{font-size:11px}
+
+/* ---------- 04 组件 ---------- */
+.comps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.demo{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.demo .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.demo-note{font-size:11.5px;line-height:1.65;color:var(--body);margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.demo-note b{font-weight:600;color:var(--ink)}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--wash);border:1px solid var(--line);border-radius:999px;background:#fff}
+.seg button{
+  min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;cursor:pointer;
+  font:500 12px/1 var(--sans);color:var(--body);transition:background .18s var(--ease),color .18s var(--ease);
+}
+.seg button.on{background:var(--ink2);color:#fff}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 12px/1 var(--sans);color:var(--ink);text-decoration:none}
+.chip:hover{border-color:var(--ink2)}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font:500 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.field input,.field select,.field textarea{
+  width:100%;min-height:44px;border:1px solid var(--d2);border-radius:10px;background:#fff;padding:0 12px;
+  font:400 13px/1.4 var(--sans);color:var(--ink);transition:border-color .18s var(--ease),box-shadow .18s var(--ease);
+}
+.field textarea{min-height:92px;padding:11px 12px;line-height:1.6;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,201,.16)}
+.mini-shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+.mini-card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 24px 48px -38px rgba(15,23,42,.35)}
+.mini-card .pic{height:74px;border-radius:10px;background:linear-gradient(135deg,#eef2f8,#f8f9fb);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.mini-card .pic svg{width:74px;height:44px;display:block}
+.mini-card .pick{position:absolute;top:10px;right:10px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.9);font:500 11px/1 var(--sans);cursor:pointer}
+.mini-card .pick.on{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.mini-card .m{font:500 9.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.mini-card h4{font:600 15px/1.25 var(--sans);letter-spacing:-.02em;margin:6px 0 8px}
+.mini-card .specs{display:flex;flex-wrap:wrap;gap:6px}
+.mini-card .specs span{font:500 10px/1 var(--mono);color:var(--body);background:var(--wash);border-radius:5px;padding:5px 7px}
+.mini-card .lnk{display:inline-block;margin-top:12px;font:600 11.5px/1 var(--sans);color:var(--brand);text-decoration:none}
+.cta-demo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+.cta-demo h4{font:600 22px/1.1 var(--sans);letter-spacing:-.03em;margin:6px 0 8px}
+.cta-demo p{font-size:12px;line-height:1.65;color:var(--body)}
+.cta-demo .acts{display:flex;flex-direction:column;gap:8px}
+.cta-demo .acts .btn{width:100%}
+details.acc{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+details.acc + details.acc{margin-top:8px}
+details.acc summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;cursor:pointer;
+  font:500 14px/1.4 var(--sans);color:var(--ink);list-style:none;
+}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font:400 18px/1 var(--sans);color:var(--brand);transition:transform .2s var(--ease)}
+details.acc[open] summary::after{transform:rotate(45deg)}
+details.acc p{padding:0 18px 16px;font-size:12.5px;line-height:1.7;color:var(--body)}
+
+/* ---------- 05 动效 ---------- */
+.mo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mo{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px;min-width:0}
+.mo b{display:block;font:600 26px/1 var(--sans);letter-spacing:-.03em}
+.mo span{display:block;margin-top:8px;font:500 9.5px/1.5 var(--mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.mo p{margin-top:8px;font-size:12px;line-height:1.65;color:var(--body)}
+.mo-stage{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--wash);padding:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.mo-box{display:flex;gap:10px;flex-wrap:wrap}
+.mo-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--d2);background:#fff;font:500 12px/1 var(--sans);transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.mo-chip:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:0 16px 30px -22px rgba(37,99,201,.5)}
+.mo-replay{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--d2);background:#fff;font:600 12px/1 var(--sans);cursor:pointer}
+.mo-replay:active{transform:scale(.97)}
+
+/* ---------- 06 H5 ---------- */
+.h5-grid{display:grid;grid-template-columns:minmax(0,390px) 1fr;gap:32px;align-items:start}
+.phone{
+  width:100%;max-width:390px;margin:0 auto;border:1px solid var(--line2);border-radius:42px;background:#fff;padding:10px;
+  box-shadow:0 40px 80px -60px rgba(15,23,42,.45);
+}
+.phone-in{position:relative;border:1px solid var(--line);border-radius:32px;overflow:hidden;background:#fbfbfd;height:620px;display:flex;flex-direction:column}
+.p-status{display:flex;justify-content:space-between;padding:14px 22px 6px;font:600 11px/1 var(--sans);color:var(--ink)}
+.p-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 12px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line)}
+.p-nav b{font:600 13px/1 var(--sans);letter-spacing:-.01em}
+.p-nav i{display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:#fff;position:relative}
+.p-nav i::after{content:"";position:absolute;left:6px;top:6px;right:6px;bottom:6px;border-radius:50%;background:var(--brand);opacity:.85}
+.p-body{flex:1;overflow:hidden;padding:16px}
+.p-hero{background:var(--wash);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.p-hero small{font:500 8.5px/1.4 var(--mono);letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
+.p-hero b{display:block;margin-top:8px;font:600 21px/1.12 var(--sans);letter-spacing:-.03em}
+.p-hero p{margin-top:8px;font-size:11.5px;line-height:1.6;color:var(--body)}
+.p-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+.p-card small{font:500 8px/1.4 var(--mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.p-card b{display:block;margin-top:6px;font:600 15px/1.2 var(--sans);letter-spacing:-.02em}
+.p-list{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.p-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.p-list li:last-child{border-bottom:0}
+.p-list span{font:500 8.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.p-list b{font:600 12px/1.4 var(--sans);color:var(--ink)}
+.p-bar{
+  display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);border-top:1px solid var(--line);
+}
+.p-bar .btn{flex:1;min-height:44px;padding:0 10px;font-size:12px}
+.phone-tag{text-align:center;margin-top:12px;font:500 9px/1.5 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.h5-rules{display:flex;flex-direction:column;gap:10px}
+.h5-rule{display:grid;grid-template-columns:96px 1fr;gap:16px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:15px 18px;align-items:start}
+.h5-rule b{font:500 9.5px/1.6 var(--mono);letter-spacing:.12em;color:var(--brand);text-transform:uppercase}
+.h5-rule p{font-size:12.5px;line-height:1.68;color:var(--body)}
+.h5-rule p code{font:500 11px/1.5 var(--mono);color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+/* ---------- 07 语气 ---------- */
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.voice .card p{font-size:12.5px;line-height:1.7;color:var(--body)}
+.voice .card ul{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.voice .card li{font-size:12.5px;line-height:1.6;color:var(--body);padding-left:16px;position:relative}
+.voice .card li::before{position:absolute;left:0;top:0}
+.do li::before{content:"✓";color:var(--brand);font-weight:600;font-size:11px}
+.dont li::before{content:"✕";color:var(--mute);font-size:10.5px}
+.banned{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.banned span{font:500 10.5px/1 var(--mono);letter-spacing:.02em;padding:6px 9px;border-radius:6px;background:var(--wash);border:1px solid var(--line);color:var(--mute)}
+.banned span.strike{text-decoration:line-through}
+
+/* ---------- 08 验收清单 ---------- */
+.chk-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.chk-progress{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+.chk-bar{flex:1;height:6px;border-radius:999px;background:var(--wash);border:1px solid var(--line);overflow:hidden}
+.chk-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--brand);transition:width .35s var(--ease)}
+.chk-count{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--mute);white-space:nowrap}
+.chk-count b{color:var(--ink)}
+.chk-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px 15px;cursor:pointer;min-height:56px;transition:border-color .18s var(--ease),background .18s var(--ease)}
+.chk:hover{border-color:var(--line2)}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk .box{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--d2);background:#fff;margin-top:1px;position:relative;transition:background .18s var(--ease),border-color .18s var(--ease)}
+.chk .box::after{content:"";position:absolute;left:6.5px;top:3px;width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;transition:opacity .15s}
+.chk input:checked + .box{background:var(--ink2);border-color:var(--ink2)}
+.chk input:checked + .box::after{opacity:1}
+.chk input:focus-visible + .box{outline:2px solid var(--brand);outline-offset:2px}
+.chk span.txt{font-size:12.5px;line-height:1.55;color:var(--body)}
+.chk input:checked ~ .txt{color:var(--mute)}
+.chk b{display:block;font:500 9.5px/1.6 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase;margin-bottom:2px}
+.chk.is-on{background:var(--wash);border-color:var(--line2)}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:64px;border-top:1px solid var(--line);background:var(--wash)}
+.foot .wrap{padding-top:34px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot p{font-size:12px;line-height:1.7;color:var(--body);max-width:44em}
+.foot .meta{font:500 9.5px/1.8 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase;text-align:right}
+.foot .bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font:500 9.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:var(--ink2);color:#fff;font:500 12px/1 var(--sans);padding:12px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);z-index:90;white-space:nowrap;
+  box-shadow:0 18px 40px -18px rgba(15,23,42,.5);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .comps{grid-template-columns:1fr}
+  .h5-grid{grid-template-columns:1fr}
+  .type-row{grid-template-columns:160px 1fr;gap:20px}
+}
+@media (max-width:760px){
+  :root{--pad:24px}
+  html{scroll-padding-top:150px}
+  .hero{padding-top:36px}
+  .hero h1{max-width:none}
+  .hero .lead{font-size:14px}
+  .sec-head{margin-top:48px;align-items:flex-start;flex-direction:column;gap:10px}
+  .rules{grid-template-columns:1fr}
+  .type-row{grid-template-columns:1fr;gap:8px;padding:16px 0}
+  .mo-grid{grid-template-columns:1fr}
+  .voice{grid-template-columns:1fr}
+  .chk-list{grid-template-columns:1fr}
+  .cta-demo{grid-template-columns:1fr;padding:20px}
+  .h5-rule{grid-template-columns:1fr;gap:4px}
+  .foot .meta{text-align:left}
+  .mini-shop{grid-template-columns:1fr}
+  .stat b{font-size:26px}
+}
+@media (max-width:420px){
+  :root{--pad:20px}
+  .brand span{display:none}
+  .sw-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .sw i.sw-fill{height:60px}
+  .sw .txt{padding:11px 12px 12px}
+  .sw .use{font-size:11px}
+  .toast{max-width:calc(100vw - 40px);white-space:normal;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     顶栏
+     ============================================================ -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="MINDQI H5 Interface Standard">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1d1d1f"/><path d="M8 21.5V10.5l5.4 6.2L19 10.5v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.4" cy="20.6" r="1.9" fill="#4487fa"/></svg>
+      <b>MINDQI</b>
+      <span>H5 Interface Standard · v1.0</span>
+    </a>
+    <nav class="spec-nav" aria-label="规范章节">
+      <a href="#color" class="on">色彩</a>
+      <a href="#type">字阶</a>
+      <a href="#layout">栅格</a>
+      <a href="#components">组件</a>
+      <a href="#motion">动效</a>
+      <a href="#h5">H5 适配</a>
+      <a href="#voice">语气</a>
+      <a href="#check">验收</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================
+       首屏
+       ============================================================ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">MINDQI DESIGN SYSTEM / H5 INTERFACE STANDARD / 01</div>
+      <div class="idx">HIGH-END INTERFACE SPECIFICATION</div>
+      <h1>高级感来自<em>克制</em>，<br>不来自装饰。</h1>
+      <p class="lead">这份规范把 MINDQI 海外站 V25 的视觉语言沉淀成可执行的 H5 界面标准：白面与冷灰是底，石墨墨黑是字，品牌蓝是唯一的强调色相；无衬线标题配 mono 技术小标，16px 圆角细线卡，44px 墨黑药丸，最小触控 44px。页面本身即是规范的样板。</p>
+      <div class="meta">
+        <span>VERSION <b>1.0</b></span>
+        <span>DATE <b>2026-12-29</b></span>
+        <span>BASELINE <b>MINDQI V25 · PASS 227/227</b></span>
+        <span>SCOPE <b>H5 / 移动端 / 响应式官网</b></span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>1<small>相</small></b><span>单一强调色相 · 218°蓝</span></div>
+        <div class="stat"><b>44<small>px</small></b><span>最小触控热区</span></div>
+        <div class="stat"><b>16<small>px</small></b><span>卡片圆角 · 1px #E6E7EC 边</span></div>
+        <div class="stat"><b>0<small>衬线</small></b><span>全站无衬线 / 无斜体</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       01 色彩
+       ============================================================ -->
+  <section class="sec" id="color">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="idx">01 — COLOR</div>
+          <h2>一屏一个强调色相，<br>深色只做仪器。</h2>
+        </div>
+        <p>白面承担 85% 以上的面积；冷灰区分层级；石墨墨黑负责文字与主按钮；品牌蓝只出现在链接、mono 小标与关键图形上。点击色卡可复制 hex。</p>
+      </div>
+
+      <div class="sw-grid rv" id="swGrid">
+        <button class="sw" data-hex="#17181C" type="button"><i class="sw-fill" style="background:#17181c"></i><span class="txt"><span class="tok">Ink</span><span class="hex">#17181C</span><span class="use">标题与数字（子页）· 15.9:1</span></span></button>
+        <button class="sw" data-hex="#1D1D1F" type="button"><i class="sw-fill" style="background:#1d1d1f"></i><span class="txt"><span class="tok">Ink-2 / Button</span><span class="hex">#1D1D1F</span><span class="use">主按钮底色 · 悬停 #2E3036</span></span></button>
+        <button class="sw" data-hex="#4B4D55" type="button"><i class="sw-fill" style="background:#4b4d55"></i><span class="txt"><span class="tok">Body</span><span class="hex">#4B4D55</span><span class="use">正文 / 说明 · 7.9:1</span></span></button>
+        <button class="sw" data-hex="#6B7078" type="button"><i class="sw-fill" style="background:#6b7078"></i><span class="txt"><span class="tok">Mute</span><span class="hex">#6B7078</span><span class="use">小标 / 注释 · 5.0:1</span></span></button>
+        <button class="sw" data-hex="#E6E7EC" type="button"><i class="sw-fill bordered" style="background:#e6e7ec"></i><span class="txt"><span class="tok">Line</span><span class="hex">#E6E7EC</span><span class="use">卡片描边 / 分隔线</span></span></button>
+        <button class="sw" data-hex="#C9CDD6" type="button"><i class="sw-fill bordered" style="background:#c9cdd6"></i><span class="txt"><span class="tok">Line-strong</span><span class="hex">#C9CDD6</span><span class="use">悬停描边 · 次级边界</span></span></button>
+        <button class="sw" data-hex="#F5F5F7" type="button"><i class="sw-fill bordered" style="background:#f5f5f7"></i><span class="txt"><span class="tok">Wash</span><span class="hex">#F5F5F7</span><span class="use">浅面板 / chip / CTA 面板</span></span></button>
+        <button class="sw" data-hex="#EDF1F7" type="button"><i class="sw-fill bordered" style="background:#edf1f7"></i><span class="txt"><span class="tok">Mist</span><span class="hex">#EDF1F7</span><span class="use">冷雾段底（比 Wash 冷一档）</span></span></button>
+        <button class="sw" data-hex="#2563C9" type="button"><i class="sw-fill" style="background:#2563c9"></i><span class="txt"><span class="tok">Brand</span><span class="hex">#2563C9</span><span class="use">链接 / mono 小标 · 5.0:1</span></span></button>
+        <button class="sw" data-hex="#2F6FDB" type="button"><i class="sw-fill" style="background:#2f6fdb"></i><span class="txt"><span class="tok">Brand-2</span><span class="hex">#2F6FDB</span><span class="use">首页顶栏作用域</span></span></button>
+        <button class="sw" data-hex="#4487FA" type="button"><i class="sw-fill" style="background:#4487fa"></i><span class="txt"><span class="tok">Glow</span><span class="hex">#4487FA</span><span class="use">首页图形 / 总线脉冲</span></span></button>
+        <button class="sw" data-hex="#3888B0" type="button"><i class="sw-fill" style="background:#3888b0"></i><span class="txt"><span class="tok">Cyan</span><span class="hex">#3888B0</span><span class="use">B 系列图形 / 串口段</span></span></button>
+        <button class="sw" data-hex="#6B7280" type="button"><i class="sw-fill" style="background:#6b7280"></i><span class="txt"><span class="tok">Slate</span><span class="hex">#6B7280</span><span class="use">T 系列图形 / 图表中性</span></span></button>
+        <button class="sw" data-hex="#10233F → #1B3A68" type="button"><i class="sw-fill" style="background:linear-gradient(135deg,#10233f,#1b3a68)"></i><span class="txt"><span class="tok">Instrument</span><span class="hex">#10233F → #1B3A68</span><span class="use">仅仪器面板：测试台深墨蓝</span></span></button>
+      </div>
+
+      <div class="swatch-strip rv" aria-hidden="true">
+        <i style="background:#ffffff"></i><i style="background:#f5f5f7"></i><i style="background:#edf1f7"></i><i style="background:#e6e7ec"></i><i style="background:#c9cdd6"></i><i style="background:#6b7078"></i><i style="background:#4b4d55"></i><i style="background:#1d1d1f"></i><i style="background:#2563c9"></i><i style="background:#4487fa"></i><i style="background:#3888b0"></i><i style="background:#10233f"></i>
+      </div>
+
+      <ul class="rules rv">
+        <li><b>一屏一个强调色相。</b>218° 蓝（#2563C9 / #2F6FDB / #4487FA）之外不再引入第二个彩色色相；状态色只用中性灰阶。</li>
+        <li><b>深色是仪器，不是背景。</b>深墨蓝只允许出现在测试台面板与影片帧里；其余全部白 / 冷灰。</li>
+        <li><b>暖色清零。</b>禁米白暖沙、暖橙、青铜、琥珀点；所有“暖”都换成 Wash / Mist / Slate。</li>
+        <li><b>正文对比度 ≥ 4.5:1，图形 ≥ 3:1。</b>#6E6E73 在 #EDF1F7 上只有 4.47:1，要换 #5E626A 或 #6B7078 前先复算。</li>
+        <li><b>链接蓝只给可点击与 mono 小标。</b>正文里不要用蓝色强调；强调靠字重与字号。</li>
+        <li><b>纯白卡片 + 1px 细边，不靠阴影撑层级。</b>阴影仅在 hover 时出现，透明度 ≤ 0.4。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 字阶
+       ============================================================ -->
+  <section class="sec" id="type">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="idx">02 — TYPOGRAPHY</div>
+          <h2>无衬线标题，<br>mono 小标。</h2>
+        </div>
+        <p>全站只有两套字族：系统无衬线（SF / PingFang / Noto Sans 回落栈）承担全部标题与正文；mono（JetBrains Mono / SF Mono 回落栈）只做编号、小标、规格与代码。</p>
+      </div>
+
+      <div class="card rv">
+        <div class="type-list">
+          <div class="type-row">
+            <div class="type-meta"><span class="t-name">Display · 首屏标题</span><span class="t-spec">clamp(36–54px) / 600 / -0.035em</span></div>
+            <div class="t-display">Torque, held to the degree.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta"><span class="t-name">H2 · 区块标题</span><span class="t-spec">clamp(26–34px) / 600 / -0.03em</span></div>
+            <div class="t-h2">高级感来自克制，不来自装饰。</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta"><span class="t-name">Title · 卡片标题</span><span class="t-spec">19–24px / 600 / -0.02em</span></div>
+            <div class="t-h3">One line. Every joint.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta"><span class="t-name">Lead · 导语</span><span class="t-spec">14.5–20px / 500 / 1.55</span></div>
+            <div class="t-lead">Eleven PWM platforms from 11 to 70 Kgf·cm, plus a TTL serial bus line.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta"><span class="t-name">Body · 正文</span><span class="t-spec">13–14px / 400 / 1.7</span></div>
+            <div class="t-body">白面是底，文字是墨。正文只用 #4B4D55 一档灰色，不在段落里混用三四种灰；需要强调时换字重，不换颜色。</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta"><span class="t-name">Caption · 辅助</span><span class="t-spec">11.5–12.5px / 400 / 1.6</span></div>
+            <div class="t-cap">规格为参考值，最终以对应型号的 datasheet 与双方确认的样品为准。</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta"><span class="t-name">Eyebrow · 小标</span><span class="t-spec">mono 9.5–10.5px / 500 / +0.14em</span></div>
+            <div class="t-eye">MOTION STUDY · 01 — SERIAL BUS / TTL</div>
+          </div>
+          <div class="type-row">
+            <div class="type-meta"><span class="t-name">Number · 数据</span><span class="t-spec">30–46px / 600 / tabular-nums</span></div>
+            <div class="t-num">11<em>–</em>70 <span style="font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--mute)">KGF·CM</span></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="rules rv" style="margin-top:18px">
+        <li><b>标题只用 600 两档。</b>不用 500 以下的大标题，也不用 700+；层级靠字号与字距区分。</li>
+        <li><b>禁衬线、禁斜体。</b>子页曾经出现的 `--serif` 斜体全部回落 sans；强调用品牌蓝或 600。</li>
+        <li><b>mono 只写 3 类内容：</b>章节编号（01 — COLOR）、技术小标（V1.0 / SPEC）、数值单位。</li>
+        <li><b>数字用 tabular-nums。</b>价格、扭矩、角度等数据列对齐，不跳宽。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03 栅格与间距
+       ============================================================ -->
+  <section class="sec" id="layout">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="idx">03 — GRID &amp; SPACING</div>
+          <h2>1120 栅格，<br>32 边距，1056 内容。</h2>
+        </div>
+        <p>桌面内容宽 1120px、左右各 32px 内距，实际内容列 1056px（192–1248）。任何满幅块都必须回到这条内容列，不允许贴视口边。</p>
+      </div>
+
+      <div class="ruler rv">
+        <div class="ruler-in">
+          <div class="ruler-core"><b>1120 px wrap</b><span>padding 32 / content 1056 · 192 → 1248 @1440</span></div>
+        </div>
+        <div class="ruler-lbl"><span>← 32 pad</span><span>content 1056</span><span>32 pad →</span></div>
+      </div>
+
+      <div class="sub rv">SPACING SCALE · 4 的倍数</div>
+      <div class="card rv">
+        <div class="scale">
+          <div><i style="height:4px"></i><span>4</span></div>
+          <div><i style="height:8px"></i><span>8</span></div>
+          <div><i style="height:12px"></i><span>12</span></div>
+          <div><i style="height:16px"></i><span>16</span></div>
+          <div><i style="height:24px"></i><span>24</span></div>
+          <div><i style="height:32px"></i><span>32</span></div>
+          <div><i style="height:40px"></i><span>40</span></div>
+          <div><i style="height:48px"></i><span>48</span></div>
+          <div><i style="height:56px"></i><span>56</span></div>
+        </div>
+        <ul class="rules" style="grid-template-columns:1fr;margin-top:18px">
+          <li><b>区块节奏：</b>区块之间 64px（≤760 为 48）；区块标题到内容 24px；卡片之间 12–16px。</li>
+          <li><b>卡片内距：</b>大卡 26–34px，小卡 18–22px；≤760 收到 18–22px。</li>
+          <li><b>底部留白：</b>最后一个卡片 / CTA 到页脚 ≥ 56px（≤760 为 36px），不让内容贴 footer。</li>
+        </ul>
+      </div>
+
+      <div class="sub rv">BREAKPOINTS</div>
+      <div class="tbl-wrap rv">
+        <table class="tbl">
+          <thead><tr><th>断点</th><th>典型宽度</th><th>布局规则</th></tr></thead>
+          <tbody>
+            <tr><td>Desktop</td><td>≥ 1081px</td><td>1120 / 32 容器；多列网格（2–4 列）；hover 可用</td></tr>
+            <tr><td>Tablet</td><td>761 – 1080px</td><td>侧栏收窄或折叠；卡片网格 4→2 列；全幅块仍须回到内容列</td></tr>
+            <tr><td>Mobile L</td><td>561 – 760px</td><td>全部单列；导航变横滑药丸；表格改可横滑容器</td></tr>
+            <tr><td>Mobile S</td><td>≤ 560px（基准 390）</td><td>单列；字号 max 降一档；禁止横向溢出（scrollWidth ≤ 视口）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       04 组件
+       ============================================================ -->
+  <section class="sec" id="components">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="idx">04 — COMPONENTS</div>
+          <h2>同一套零件，<br>拼出所有页面。</h2>
+        </div>
+        <p>下面都是可点的实物：按钮、分段控件、输入、卡片、浅面板 CTA、手风琴。每个 demo 下方写了它的尺寸与颜色来源。</p>
+      </div>
+
+      <div class="comps">
+        <!-- Buttons -->
+        <div class="card rv">
+          <div class="card-h"><h3>按钮 Buttons</h3><span>44px / radius 999</span></div>
+          <div class="demo">
+            <div class="row">
+              <button class="btn btn--ink" type="button">Request a quote <span aria-hidden="true">→</span></button>
+              <button class="btn btn--ghost" type="button">See the range</button>
+              <a class="link" href="#components">View product →</a>
+            </div>
+            <div class="row">
+              <button class="btn btn--ink" type="button" disabled>Disabled</button>
+              <span class="chip">MQ-C45 · 45KG</span>
+            </div>
+            <p class="demo-note"><b>主按钮：</b>#1D1D1F 底 + 白字，hover #2E3036；<b>ghost：</b>白底 + #D2D2D7 1px 边；<b>链接：</b>#2563C9 600，无下划线；<b>chip：</b>44px 高、999 圆角、白底细边。</p>
+          </div>
+        </div>
+
+        <!-- Segmented + chips -->
+        <div class="card rv">
+          <div class="card-h"><h3>分段控件 Segmented</h3><span>pill · 44px</span></div>
+          <div class="demo">
+            <div class="seg" role="tablist" aria-label="Protocol demo">
+              <button type="button" class="on" role="tab" aria-selected="true">TTL bus</button>
+              <button type="button" role="tab" aria-selected="false">PWM</button>
+              <button type="button" role="tab" aria-selected="false">RS485</button>
+            </div>
+            <div class="row">
+              <a class="chip" href="#components">All platforms <span style="margin-left:6px;font:500 10px/1 var(--mono);color:var(--mute)">11</span></a>
+              <a class="chip" href="#components" style="border-color:#1d1d1f">D · Digital</a>
+            </div>
+            <p class="demo-note"><b>外槽：</b>#F5F5F7 槽 + 4px 内距 + 999 圆角；<b>active：</b>墨黑 #1D1D1F + 白字；<b>未选：</b>透明底正文色。不要用旧站的方块蓝底。</p>
+          </div>
+        </div>
+
+        <!-- Inputs -->
+        <div class="card rv">
+          <div class="card-h"><h3>输入 Inputs</h3><span>44px / radius 10</span></div>
+          <div class="demo">
+            <div class="row" style="gap:12px;align-items:flex-end">
+              <div class="field" style="flex:1;min-width:120px"><label for="dName">Name</label><input id="dName" type="text" placeholder="Jane Doe"></div>
+              <div class="field" style="flex:1;min-width:120px"><label for="dSel">Application</label>
+                <select id="dSel"><option>RC / Off-road</option><option>Robot joint</option><option>Industrial</option></select>
+              </div>
+            </div>
+            <div class="field"><label for="dMsg">Requirement</label><textarea id="dMsg" placeholder="Envelope, speed, holding force, annual volume…"></textarea></div>
+            <p class="demo-note"><b>高 44px、圆角 10px、边 #D2D2D7；</b>focus 时边变 #2563C9 + 3px 外环 rgba(37,99,201,.16)；label 用 mono 9.5px / +0.14em / 大写。</p>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="card rv">
+          <div class="card-h"><h3>产品卡 Card</h3><span>radius 16 · hover -2px</span></div>
+          <div class="demo">
+            <div class="mini-shop">
+              <div class="mini-card">
+                <button class="pick" type="button" aria-pressed="false">Compare</button>
+                <div class="pic"><svg viewBox="0 0 74 44" aria-hidden="true"><rect x="14" y="8" width="46" height="28" rx="4" fill="#1d1d1f"/><circle cx="37" cy="12" r="4" fill="#c9cdd6"/><rect x="22" y="19" width="30" height="2" rx="1" fill="#6b7078"/><rect x="22" y="25" width="18" height="2" rx="1" fill="#6b7078"/></svg></div>
+                <div class="m">MQ-C45</div>
+                <h4>45KG Coreless</h4>
+                <div class="specs"><span>45 Kgf·cm</span><span>180°</span></div>
+                <a class="lnk" href="#components">View product →</a>
+              </div>
+              <div class="mini-card">
+                <button class="pick on" type="button" aria-pressed="true">Added</button>
+                <div class="pic"><svg viewBox="0 0 74 44" aria-hidden="true"><rect x="14" y="8" width="46" height="28" rx="4" fill="#10233f"/><circle cx="37" cy="12" r="4" fill="#4487fa"/><rect x="22" y="19" width="30" height="2" rx="1" fill="#6b7078"/><rect x="22" y="25" width="18" height="2" rx="1" fill="#6b7078"/></svg></div>
+                <div class="m">MQ-B35</div>
+                <h4>35KG Aluminium</h4>
+                <div class="specs"><span>35 Kgf·cm</span><span>180°</span></div>
+                <a class="lnk" href="#components">View product →</a>
+              </div>
+            </div>
+            <p class="demo-note"><b>白底 + 1px #E6E7EC、16px 圆角；</b>hover 抬升 2px 并出现低透明阴影；型号用 mono 9.5px 灰；specs 用 #F5F5F7 chip、正常大小写。</p>
+          </div>
+        </div>
+
+        <!-- CTA panel -->
+        <div class="card rv">
+          <div class="card-h"><h3>浅面板 CTA</h3><span>radius 20 · #F5F5F7</span></div>
+          <div class="demo" style="background:#fff;padding:0;border:0">
+            <div class="cta-demo">
+              <div>
+                <div class="idx">QUALITY FILE</div>
+                <h4>Want the evidence,<br>not the adjectives?</h4>
+                <p>Ask for a batch QC record, the outgoing test sheet for a lot, or a call with the quality team.</p>
+              </div>
+              <div class="acts">
+                <button class="btn btn--ink" type="button">Request the QC file →</button>
+                <button class="btn btn--ghost" type="button">See it move first</button>
+              </div>
+            </div>
+            <p class="demo-note" style="border-top:0;padding-top:0"><b>用浅灰面板，不用整块黑。</b>#F5F5F7 底 + #E6E7EC 边 + 20px 圆角；标题墨色，主按钮墨黑，ghost 白底。</p>
+          </div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="card rv">
+          <div class="card-h"><h3>手风琴 Accordion</h3><span>52px summary</span></div>
+          <div class="demo" style="background:#fff;border:0;padding:0">
+            <details class="acc" open>
+              <summary>What does Kgf·cm actually mean?</summary>
+              <p>Torque is the force you can hang on a 1 cm arm; the number buyers compare is this figure at the servo shaft.</p>
+            </details>
+            <details class="acc">
+              <summary>Why do some fields say “on datasheet”?</summary>
+              <p>When a number is not confirmed we leave it open rather than filling it with an estimate.</p>
+            </details>
+            <p class="demo-note" style="border-top:0;padding-top:0"><b>细线分隔，不用卡片套卡片。</b>summary 16px/500，右侧 + 号转 45° 表示展开；正文 12.5px。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub rv">DATA TABLE · 可横滑</div>
+      <div class="tbl-wrap rv">
+        <table class="tbl" aria-label="Component tokens">
+          <thead><tr><th>元素</th><th>高度 / 圆角</th><th>底色</th><th>描边</th><th>文字</th></tr></thead>
+          <tbody>
+            <tr><td>主按钮</td><td>44 / 999</td><td>#1D1D1F</td><td>—</td><td>#FFFFFF · 600</td></tr>
+            <tr><td>Ghost 按钮</td><td>44 / 999</td><td>#FFFFFF</td><td>#D2D2D7</td><td>#17181C · 600</td></tr>
+            <tr><td>输入框</td><td>44 / 10</td><td>#FFFFFF</td><td>#D2D2D7</td><td>#17181C · 400</td></tr>
+            <tr><td>卡片</td><td>auto / 16</td><td>#FFFFFF</td><td>#E6E7EC</td><td>#17181C / #4B4D55</td></tr>
+            <tr><td>浅面板</td><td>auto / 16–20</td><td>#F5F5F7</td><td>#E6E7EC</td><td>#17181C / #4B4D55</td></tr>
+            <tr><td>mono 小标</td><td>—</td><td>—</td><td>—</td><td>#2563C9 · mono 10 / +0.14em</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       05 动效
+       ============================================================ -->
+  <section class="sec" id="motion">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="idx">05 — MOTION</div>
+          <h2>动效只服务理解，<br>不表演。</h2>
+        </div>
+        <p>时长只取 150 / 200 / 300ms，缓动统一 cubic-bezier(.2,.7,.2,1)。位移不超过 14px；减弱动效开启时全部归零。</p>
+      </div>
+
+      <div class="mo-grid rv">
+        <div class="mo"><b>150ms</b><span>Micro · 颜色 / 描边</span><p>链接、描边、focus 环、分段控件切换。</p></div>
+        <div class="mo"><b>200ms</b><span>Hover · 抬升</span><p>卡片 translateY(-2px)、按钮底色、chip 描边。</p></div>
+        <div class="mo"><b>300ms</b><span>Reveal · 进场</span><p>.rv 淡入 + 上移 14px，只播一次；进度条宽度。</p></div>
+      </div>
+
+      <div class="mo-stage rv">
+        <div class="mo-box">
+          <span class="mo-chip">悬停我 · 抬 2px</span>
+          <span class="mo-chip">focus 蓝环</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="mo-replay" id="replayBtn" type="button">重播 reveal</button>
+          <span id="rmState" class="mono" style="font:500 9.5px/1.5 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase">MOTION: NORMAL</span>
+        </div>
+      </div>
+
+      <ul class="rules rv" style="margin-top:16px">
+        <li><b>只用 transform 与 opacity。</b>不动 width / height / top，不触发重排；表格与绘图用 stroke-dashoffset。</li>
+        <li><b>不自动播循环重动效。</b>影片 muted + playsinline + loop；不自动轮播卡片；不加滚动劫持。</li>
+        <li><b>禁 HUD、禁自定义光标、禁粒子。</b>科技感来自排版与精度，不来自装饰层。</li>
+        <li><b>prefers-reduced-motion。</b>所有 reveal、位移动画、循环动画在媒体查询里降到 0.001ms 或直接 display:none。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       06 H5 适配
+       ============================================================ -->
+  <section class="sec" id="h5">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="idx">06 — H5 ADAPTATION</div>
+          <h2>移动端不是一个缩小的桌面，<br>是另一套触控语法。</h2>
+        </div>
+        <p>H5 的底线只有四条：不横溢、可点到位、读得清、底部不被系统手势条挡住。</p>
+      </div>
+
+      <div class="h5-grid">
+        <div class="rv">
+          <div class="phone">
+            <div class="phone-in">
+              <div class="p-status"><span>9:41</span><span>5G · 100%</span></div>
+              <div class="p-nav"><b>MINDQI</b><i aria-hidden="true"></i></div>
+              <div class="p-body">
+                <div class="p-hero">
+                  <small>SERIAL BUS / TTL</small>
+                  <b>One line.<br>Every joint.</b>
+                  <p>Three wires shared across the chain. Add a joint by plugging into the last node.</p>
+                </div>
+                <div class="p-row">
+                  <div class="p-card"><small>Torque</small><b>10–30 Kgf·cm</b></div>
+                  <div class="p-card"><small>Nodes</small><b>253 IDs</b></div>
+                </div>
+                <ul class="p-list">
+                  <li><span>Protocol</span><b>TTL · 3-wire</b></li>
+                  <li><span>Travel</span><b>0–360°</b></li>
+                  <li><span>Input</span><b>5.0–8.4 V</b></li>
+                  <li><span>Sensor</span><b>Magnetic · 12-bit</b></li>
+                </ul>
+              </div>
+              <div class="p-bar">
+                <button class="btn btn--ghost" type="button">Range</button>
+                <button class="btn btn--ink" type="button">Request a quote →</button>
+              </div>
+            </div>
+          </div>
+          <div class="phone-tag">390 × 844 参考稿 · 底部安全区 env(safe-area-inset-bottom)</div>
+        </div>
+
+        <div class="h5-rules rv">
+          <div class="h5-rule"><b>Viewport</b><p><code>width=device-width, initial-scale=1, viewport-fit=cover</code>；配合 <code>theme-color #ffffff</code>，状态栏与页面同色。</p></div>
+          <div class="h5-rule"><b>Safe area</b><p>固定底栏用 <code>padding-bottom: calc(10px + env(safe-area-inset-bottom))</code>，不写死 10px；页脚同样留安全区。</p></div>
+          <div class="h5-rule"><b>Touch ≥ 44</b><p>按钮、chip、导航、输入、手风琴 summary 全部 ≥ 44px 高；相邻可点目标间距 ≥ 8px。</p></div>
+          <div class="h5-rule"><b>Zero overflow</b><p>每页在 390 宽验收 <code>scrollWidth ≤ innerWidth</code>；长表格进 <code>overflow-x:auto</code> 容器，不让整页横滑。</p></div>
+          <div class="h5-rule"><b>Height</b><p>全屏容器用 <code>100dvh</code> 不用 <code>100vh</code>；避免地址栏收起时首屏被截。</p></div>
+          <div class="h5-rule"><b>Type</b><p>移动端最小正文 12px，主正文 13–14px；标签不缩到 9px 以下；标题用 clamp 控制不溢出。</p></div>
+          <div class="h5-rule"><b>Tap</b><p><code>-webkit-tap-highlight-color: transparent</code>；按压反馈用 <code>:active{transform:scale(.97)}</code>，不靠背景闪一下。</p></div>
+          <div class="h5-rule"><b>Performance</b><p>单文件 ≤ 8MB；无外链图片 / 脚本 / 字体；首屏不加载懒资源；图片 <code>loading="lazy" decoding="async"</code>。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       07 内容语气
+       ============================================================ -->
+  <section class="sec" id="voice">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="idx">07 — VOICE</div>
+          <h2>说数字，说边界，<br>不说形容词。</h2>
+        </div>
+        <p>界面文案与设计同源：短句、具体、可核验。没有证据就不写绝对承诺。</p>
+      </div>
+
+      <div class="voice">
+        <div class="card rv">
+          <div class="card-h"><h3>这样写</h3><span>DO</span></div>
+          <p>直接回答买家的问题，用数字、条件、边界说话。</p>
+          <ul class="do">
+            <li>Eleven PWM platforms from 11 to 70 Kgf·cm.</li>
+            <li>Torque is quoted at the voltage stated on the datasheet.</li>
+            <li>Sold and supported into RC, robotics and industrial motion.</li>
+            <li>Not confirmed? Leave it open — “on datasheet”.</li>
+          </ul>
+        </div>
+        <div class="card rv">
+          <div class="card-h"><h3>不这样写</h3><span>DON'T</span></div>
+          <p>不夸大、不模糊、不用行业黑话堆气势。</p>
+          <ul class="dont">
+            <li>“World-class quality you can trust!”</li>
+            <li>“Best-in-class torque with unbeatable performance.”</li>
+            <li>“Our factory guarantees…”（无自有工厂时禁写）</li>
+            <li>没有证据的认证 / 时效承诺。</li>
+          </ul>
+          <div class="banned" aria-label="禁用词示例">
+            <span class="strike">manufacturer</span>
+            <span class="strike">our factory</span>
+            <span class="strike">one business day</span>
+            <span class="strike">ISO 9001 certified</span>
+            <span class="strike">warm sand</span>
+            <span class="strike">HUD</span>
+          </div>
+        </div>
+      </div>
+      <ul class="rules rv" style="margin-top:14px">
+        <li><b>事实优先。</b>没有核实的认证、交期、MOQ、总线协议名（如 RS485）不写成既成事实，待 owner 确认后再上线。</li>
+        <li><b>待确认写边界。</b>“on datasheet” 比编一个数字更高级；买家看的是可信度，不是修辞。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       08 验收清单
+       ============================================================ -->
+  <section class="sec" id="check">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="idx">08 — ACCEPTANCE CHECKLIST</div>
+          <h2>交付前，<br>逐条打勾。</h2>
+        </div>
+        <p>12 条硬门槛，对应 MINDQI V25 的自动化断言（S / D 系列）。全部通过才允许推送或发布。</p>
+      </div>
+
+      <div class="chk-top rv">
+        <div class="chk-progress">
+          <div class="chk-bar"><i id="chkBar"></i></div>
+          <span class="chk-count"><b id="chkDone">0</b> / 12 PASSED</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn--ghost btn--sm" id="chkReset" type="button">重置</button>
+        </div>
+      </div>
+
+      <div class="chk-list rv" id="chkList">
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>01 · RESPONSIVE</b>1440 与 390 两个宽度无横向溢出（scrollWidth ≤ 视口）</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>02 · CONTRAST</b>正文 / 次要文字对比度 ≥ 4.5:1，图形元素 ≥ 3:1</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>03 · TOUCH</b>全部可点目标 ≥ 44×44px，间距 ≥ 8px</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>04 · TYPE</b>标题与强调无衬线，衬线 / 斜体计数为 0</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>05 · COLOR</b>每屏只有一个强调色相；无暖沙 / 暖橙 / 青铜</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>06 · BUTTON</b>主按钮墨黑药丸 #1D1D1F；ghost 白底 #D2D2D7 细边</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>07 · CARD</b>卡片 16px 圆角 + 1px #E6E7EC 边；hover 抬升 ≤ 2px</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>08 · INPUT</b>输入 44px 高 / 10px 圆角 / focus 3px 蓝环</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>09 · MOTION</b>prefers-reduced-motion 下位移 / 循环动效归零</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>10 · DARK</b>深色只出现在仪器面板与影片帧，其余白 / 冷灰</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>11 · SAFE AREA</b>底部操作栏预留 env(safe-area-inset-bottom)</span></label>
+        <label class="chk"><input type="checkbox"><i class="box"></i><span class="txt"><b>12 · SINGLE FILE</b>单文件 ≤ 8MB，无外链图片 / 脚本 / 字体</span></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     页脚
+     ============================================================ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="idx" style="margin-bottom:8px">MINDQI · H5 INTERFACE STANDARD</div>
+        <p>本规范由 MINDQI 海外站 V25 的样式层提取（home.css V24 / V25，验收 PASS 227/227）。单文件 H5、零外链资源，可离线打开，也可原样推到 GitHub Pages。</p>
+      </div>
+      <div class="meta">
+        VERSION 1.0<br>
+        UPDATED 2026-12-29<br>
+        BASELINE V25 · 227/227
+      </div>
+    </div>
+    <div class="bar">
+      <span>SOURCE OF TRUTH · home.css V24 / V25 TOKENS</span>
+      <span>STATUS · PUBLISHED · GITHUB PAGES</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Toast ---------- */
+  var toast=document.getElementById('toast'), tTimer=null;
+  function say(msg){
+    if(!toast) return;
+    toast.textContent=msg;
+    toast.classList.add('on');
+    clearTimeout(tTimer);
+    tTimer=setTimeout(function(){toast.classList.remove('on');},1600);
+  }
+
+  /* ---------- 色卡：点击复制 hex ---------- */
+  document.querySelectorAll('.sw').forEach(function(sw){
+    sw.addEventListener('click',function(){
+      var hex=sw.getAttribute('data-hex')||'';
+      var done=function(){say('已复制 '+hex);};
+      var fallback=function(){
+        try{
+          var ta=document.createElement('textarea');
+          ta.value=hex; ta.setAttribute('readonly','');
+          ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+          document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          done();
+        }catch(e){ say(hex); }
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(hex).then(done,fallback);
+      }else{ fallback(); }
+    });
+  });
+
+  /* ---------- 分段控件 demo ---------- */
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        seg.querySelectorAll('button').forEach(function(b){
+          b.classList.remove('on'); b.setAttribute('aria-selected','false');
+        });
+        btn.classList.add('on'); btn.setAttribute('aria-selected','true');
+      });
+    });
+  });
+
+  /* ---------- Compare 药丸切换 ---------- */
+  document.querySelectorAll('.pick').forEach(function(p){
+    p.addEventListener('click',function(){
+      var on=p.classList.toggle('on');
+      p.setAttribute('aria-pressed', on?'true':'false');
+      p.textContent=on?'Added':'Compare';
+    });
+  });
+
+  /* ---------- 章节导航高亮 ---------- */
+  var navLinks=[].slice.call(document.querySelectorAll('.spec-nav a'));
+  var secIds=navLinks.map(function(a){return a.getAttribute('href').slice(1);});
+  var secs=secIds.map(function(id){return document.getElementById(id);}).filter(Boolean);
+  function setActive(id){
+    navLinks.forEach(function(a){a.classList.toggle('on', a.getAttribute('href')==='#'+id);});
+  }
+  if('IntersectionObserver' in window){
+    var navObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ setActive(en.target.id); }
+      });
+    },{rootMargin:'-35% 0px -55% 0px',threshold:0});
+    secs.forEach(function(s){navObs.observe(s);});
+  }
+
+  /* ---------- Reveal（只播一次） ---------- */
+  var rvs=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var rvObs=new IntersectionObserver(function(entries,obs){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rvs.forEach(function(el){rvObs.observe(el);});
+  }else{
+    rvs.forEach(function(el){el.classList.add('in');});
+  }
+
+  /* ---------- Reveal 重播 ---------- */
+  var replay=document.getElementById('replayBtn');
+  if(replay){
+    replay.addEventListener('click',function(){
+      var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var list=document.querySelectorAll('#components .rv, #motion .rv');
+      if(reduced){ say('已开启减弱动效，动画关闭'); return; }
+      list.forEach(function(el){el.classList.remove('in');el.style.transition='none';});
+      void document.body.offsetWidth;
+      list.forEach(function(el,i){
+        el.style.transition='';
+        setTimeout(function(){el.classList.add('in');}, i*45);
+      });
+      say('重播 reveal · 14px / 600ms / 阶梯 45ms');
+    });
+  }
+
+  /* ---------- 减弱动效状态提示 ---------- */
+  var rmState=document.getElementById('rmState');
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function paintRM(){
+    if(!rmState) return;
+    rmState.textContent = mq.matches ? 'MOTION: REDUCED' : 'MOTION: NORMAL';
+  }
+  paintRM();
+  if(mq.addEventListener){ mq.addEventListener('change',paintRM); }
+  else if(mq.addListener){ mq.addListener(paintRM); }
+
+  /* ---------- 验收清单 ---------- */
+  var list=document.getElementById('chkList');
+  var bar=document.getElementById('chkBar');
+  var done=document.getElementById('chkDone');
+  var reset=document.getElementById('chkReset');
+  if(list){
+    var boxes=[].slice.call(list.querySelectorAll('input[type=checkbox]'));
+    function paintChk(){
+      var n=boxes.filter(function(b){return b.checked;}).length;
+      if(bar) bar.style.width=(n/boxes.length*100)+'%';
+      if(done) done.textContent=n;
+      boxes.forEach(function(b){
+        var lab=b.closest('.chk');
+        if(lab) lab.classList.toggle('is-on',b.checked);
+      });
+      if(n===boxes.length){ say('12 / 12 · 全部通过，可以交付'); }
+    }
+    boxes.forEach(function(b){b.addEventListener('change',paintChk);});
+    if(reset){reset.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;});paintChk();});}
+    paintChk();
+  }
+})();
+</script>
+</body>
+</html>
